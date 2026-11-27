@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+data/
+*.pem
+*.key
+*.sqlite
+*.sqlite3
+*.db
+*.tar
+*.tar.gz
+*.img

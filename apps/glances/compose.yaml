@@ -1,0 +1,10 @@
+name: pi-glances
+services:
+  glances:
+    image: "${IMAGE:?Kies een image in .env}"
+    restart: unless-stopped
+    pid: host
+    environment:
+      GLANCES_OPT: "-w"
+    ports:
+      - "127.0.0.1:${WEB_PORT:-61208}:61208"

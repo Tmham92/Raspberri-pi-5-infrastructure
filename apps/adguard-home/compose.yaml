@@ -1,0 +1,12 @@
+name: pi-adguard-home
+services:
+  adguard-home:
+    image: "${IMAGE:?Kies een image in .env}"
+    restart: unless-stopped
+    ports:
+      - "${DNS_BIND:-127.0.0.1}:53:53/tcp"
+      - "${DNS_BIND:-127.0.0.1}:53:53/udp"
+      - "127.0.0.1:${ADMIN_PORT:-3000}:3000"
+    volumes:
+      - ./data/work:/opt/adguardhome/work
+      - ./data/conf:/opt/adguardhome/conf

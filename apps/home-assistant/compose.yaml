@@ -1,0 +1,11 @@
+name: pi-home-assistant
+services:
+  home-assistant:
+    image: "${IMAGE:?Kies een image in .env}"
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      TZ: "${TZ:-Etc/UTC}"
+    volumes:
+      - ./data/config:/config
+      - /etc/localtime:/etc/localtime:ro
