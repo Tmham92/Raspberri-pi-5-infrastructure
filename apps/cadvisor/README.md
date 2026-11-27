@@ -2,6 +2,8 @@
 
 Tracks CPU, memory and network usage per container.
 
+[Step-by-step installation guide](INSTALL.md)
+
 ## Install and verify
 
 Follow the [Compose deployment steps](../../README.md#deploy-or-update-a-compose-app) and review the settings from `.env.example` for this Pi.

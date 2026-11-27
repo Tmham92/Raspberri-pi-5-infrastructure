@@ -2,15 +2,15 @@
 
 A catalog and deployment toolkit for standalone applications on 64-bit Raspberry Pi OS. Choose the apps you need on each Pi. The administrator of that Pi manages its accounts, addresses, storage and access.
 
-| Application | Purpose |
-|---|---|
-| [AdGuard Home](apps/adguard-home/) | Filters DNS queries for devices on the local network. |
-| [Nginx Proxy Manager](apps/nginx-proxy-manager/) | Routes web traffic to backend services and manages TLS certificates. |
-| [Home Assistant](apps/home-assistant/) | Integrates smart devices and provides dashboards and automations. |
-| [Glances](apps/glances/) | Displays host metrics such as CPU usage, memory and load. |
-| [cAdvisor](apps/cadvisor/) | Tracks CPU, memory and network usage per container. |
-| [Tailscale](apps/tailscale/) | Provides private remote access through the administrator's tailnet. |
-| [Immich](apps/immich/) | Backs up and organizes photos and videos. |
+| Application | Purpose | Installation |
+|---|---|---|
+| [AdGuard Home](apps/adguard-home/) | Filters DNS queries for devices on the local network. | [Step-by-step guide](apps/adguard-home/INSTALL.md) |
+| [Nginx Proxy Manager](apps/nginx-proxy-manager/) | Routes web traffic to backend services and manages TLS certificates. | [Step-by-step guide](apps/nginx-proxy-manager/INSTALL.md) |
+| [Home Assistant](apps/home-assistant/) | Integrates smart devices and provides dashboards and automations. | [Step-by-step guide](apps/home-assistant/INSTALL.md) |
+| [Glances](apps/glances/) | Displays host metrics such as CPU usage, memory and load. | [Step-by-step guide](apps/glances/INSTALL.md) |
+| [cAdvisor](apps/cadvisor/) | Tracks CPU, memory and network usage per container. | [Step-by-step guide](apps/cadvisor/INSTALL.md) |
+| [Tailscale](apps/tailscale/) | Provides private remote access through the administrator's tailnet. | [Step-by-step guide](apps/tailscale/INSTALL.md) |
+| [Immich](apps/immich/) | Backs up and organizes photos and videos. | [Step-by-step guide](apps/immich/INSTALL.md) |
 
 ## Set up a new Pi
 
