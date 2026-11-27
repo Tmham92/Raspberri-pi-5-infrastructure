@@ -1,13 +1,13 @@
 # Glances
 
-Toont hoststatistieken zoals CPU, geheugen en belasting.
+Displays host metrics such as CPU usage, memory and load.
 
-## Installatie en controle
+## Install and verify
 
-Gebruik de [Compose-stappen](../../README.md#compose-app-installeren-of-bijwerken). Pas de variabelen uit `.env.example` per Pi aan.
+Follow the [Compose deployment steps](../../README.md#deploy-or-update-a-compose-app) and review the settings from `.env.example` for this Pi.
 
-Open poort 61208 met een SSH-tunnel. Controleer of het dashboard CPU en geheugen van de host toont. Deze configuratie geeft Glances geen toegang tot de Docker-socket. Gebruik cAdvisor voor containermetingen.
+Open port `61208` through an SSH tunnel and check that the dashboard shows the host's CPU and memory metrics. The template runs without Docker socket access. Use cAdvisor for container metrics.
 
-## Bijwerken
+## Update
 
-Volg de [updateprocedure](../../README.md#compose-app-installeren-of-bijwerken) en herhaal de functionele controle. [Officiële documentatie](https://github.com/nicolargo/glances)
+Follow the [Compose update steps](../../README.md#deploy-or-update-a-compose-app) and repeat the verification above. [Official documentation](https://github.com/nicolargo/glances)

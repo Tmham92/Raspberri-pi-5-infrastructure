@@ -1,7 +1,7 @@
 name: pi-glances
 services:
   glances:
-    image: "${IMAGE:?Kies een image in .env}"
+    image: "${IMAGE:?Set IMAGE in .env}"
     restart: unless-stopped
     pid: host
     environment:

@@ -1,13 +1,13 @@
 # Home Assistant
 
-Verbindt slimme apparaten en verzorgt dashboards en automatiseringen.
+Integrates smart devices and provides dashboards and automations.
 
-## Installatie en controle
+## Install and verify
 
-Gebruik de [Compose-stappen](../../README.md#compose-app-installeren-of-bijwerken). Pas de variabelen uit `.env.example` per Pi aan.
+Follow the [Compose deployment steps](../../README.md#deploy-or-update-a-compose-app) and review the settings from `.env.example` for this Pi.
 
-Deze template gebruikt Home Assistant Container en hostnetwerk voor lokale ontdekking. Open poort 8123 alleen voor het gewenste netwerk. Rond onboarding af en test één integratie. Voeg eventuele USB-apparaten en D-Bus expliciet toe volgens de officiële handleiding. Bewaar native back-ups en de herstelsleutel buiten Git.
+This template uses Home Assistant Container with host networking for local discovery. Limit access to port `8123` to the intended network. Complete onboarding and test one integration. Add USB devices and D-Bus as needed using the official guide. Keep native backups and the recovery key outside Git.
 
-## Bijwerken
+## Update
 
-Volg de [updateprocedure](../../README.md#compose-app-installeren-of-bijwerken) en herhaal de functionele controle. [Officiële documentatie](https://www.home-assistant.io/installation/raspberrypi-other/)
+Follow the [Compose update steps](../../README.md#deploy-or-update-a-compose-app) and repeat the verification above. [Official documentation](https://www.home-assistant.io/installation/raspberrypi-other/)

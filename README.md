@@ -1,42 +1,47 @@
-# Raspberry Pi-infrastructuurtoolkit
+# Raspberry Pi Infrastructure Toolkit
 
-Een catalogus en installatietoolkit voor losse applicaties op 64-bit Raspberry Pi OS. Kies per Pi welke apps nodig zijn. De beheerder van die Pi bepaalt de accounts, adressen, opslag en toegang. Lacrima, PersonalWebsite en EPW Portal vallen buiten de toolkit.
+A catalog and deployment toolkit for standalone applications on 64-bit Raspberry Pi OS. Choose the apps you need on each Pi. The administrator of that Pi manages its accounts, addresses, storage and access.
 
-| Applicatie | Gebruik |
+| Application | Purpose |
 |---|---|
-| [AdGuard Home](apps/adguard-home/) | Filtert DNS-aanvragen voor apparaten op het lokale netwerk. |
-| [Nginx Proxy Manager](apps/nginx-proxy-manager/) | Publiceert of routeert webdiensten via een reverse proxy en beheert TLS-certificaten. |
-| [Home Assistant](apps/home-assistant/) | Verbindt slimme apparaten en verzorgt dashboards en automatiseringen. |
-| [Glances](apps/glances/) | Toont hoststatistieken zoals CPU, geheugen en belasting. |
-| [cAdvisor](apps/cadvisor/) | Meet het CPU-, geheugen- en netwerkgebruik van containers. |
-| [Tailscale](apps/tailscale/) | Biedt privétoegang op afstand via het tailnet van de beheerder. |
-| [Immich](apps/immich/) | Maakt back-ups van foto's en video's en beheert de fotobibliotheek. |
+| [AdGuard Home](apps/adguard-home/) | Filters DNS queries for devices on the local network. |
+| [Nginx Proxy Manager](apps/nginx-proxy-manager/) | Routes web traffic to backend services and manages TLS certificates. |
+| [Home Assistant](apps/home-assistant/) | Integrates smart devices and provides dashboards and automations. |
+| [Glances](apps/glances/) | Displays host metrics such as CPU usage, memory and load. |
+| [cAdvisor](apps/cadvisor/) | Tracks CPU, memory and network usage per container. |
+| [Tailscale](apps/tailscale/) | Provides private remote access through the administrator's tailnet. |
+| [Immich](apps/immich/) | Backs up and organizes photos and videos. |
 
-## Begin op een nieuwe Pi
+## Set up a new Pi
 
-1. Installeer Raspberry Pi OS 64-bit en regel voor de beheerder een eigen SSH-account.
-2. Installeer Docker Engine en de Compose-plugin via de officiële Debian-instructies. Controleer daarna met `docker compose version` en `docker info`. De commando's in de apphandleidingen gaan uit van toegang tot Docker op de Pi. [Docker Engine op Debian](https://docs.docker.com/engine/install/debian/)
-3. Zorg dat de beheerder toegang heeft tot deze private repository of geef een gecontroleerde export van de toolkit. Gebruik eigen GitHub-toegang en eigen accounts voor dienstregistraties.
-4. Open de handleiding van de gewenste app en volg de app-specifieke controle. Start één app tegelijk.
+1. Install 64-bit Raspberry Pi OS and set up an SSH account for the administrator.
+2. Install Docker Engine and the Compose plugin. Verify with `docker compose version` and `docker info`. The app guides assume Docker access on the Pi. [Docker Engine on Debian](https://docs.docker.com/engine/install/debian/)
+3. Give the administrator access to this private repository or provide a reviewed export. The administrator uses their own GitHub account and registers each service with their own account.
+4. Open the guide for the app you want to install and follow its verification steps. Start one app at a time.
 
-## Compose-app installeren of bijwerken
+## Deploy or update a Compose app
 
-Voer dit vanuit de gekozen map onder `apps/` uit. Bewerk `.env` vóór de eerste start en bewaar het bestand lokaal. Kies voor een herhaalbare uitrol per Pi een geteste imageversie of digest en leg die lokaal vast.
+Run these commands in the selected directory under `apps/`. Create the local settings file first.
 
 ```bash
 test -e .env || cp .env.example .env
+```
+
+Review `.env` before starting the app. For repeatable deployments, use a tested image tag or digest and record the version for the Pi. Then run:
+
+```bash
 docker compose config --quiet &&
 docker compose pull &&
 docker compose up -d &&
 docker compose ps
 ```
 
-Maak voor een update een herstelbare back-up van de applicatiegegevens en raadpleeg de release-instructies. Wijzig daarna de gekozen imageversie in `.env` en voer hetzelfde Compose-blok uit. Bij een update met databasemigratie kan rollback ook herstel van de bijbehorende gegevens vereisen.
+Before updating, back up the app data and read the release notes. Set the target image version in `.env`, run the same Compose commands and repeat the app's verification steps. Rolling back a database migration may also require restoring the corresponding data.
 
-Voor beheerinterfaces die alleen op de Pi bereikbaar zijn, kun je vanaf je eigen computer een SSH-tunnel openen. Vervang de poort en host door die uit de apphandleiding.
+To reach a management interface bound to the Pi's loopback address, open an SSH tunnel from your computer. Replace the ports and hostname with the values for your app and Pi.
 
 ```bash
-ssh -N -L 61208:127.0.0.1:61208 beheerder@pi-host
+ssh -N -L 61208:127.0.0.1:61208 admin@pi-host
 ```
 
-Open vervolgens `http://127.0.0.1:61208` op je computer. Docker-, app- en gebruikersgegevens blijven lokaal. Houd back-ups, credentials, sleutels, certificaatbestanden en productieconfiguraties buiten Git. Voor Tailscale en Immich gelden de stappen in hun eigen handleidingen.
+Open `http://127.0.0.1:61208` on your computer. Keep Docker and app data, backups, credentials, private keys, certificate files and production settings outside Git. Follow the dedicated installation guides for Tailscale and Immich.

@@ -1,13 +1,13 @@
 # cAdvisor
 
-Meet het CPU-, geheugen- en netwerkgebruik van containers.
+Tracks CPU, memory and network usage per container.
 
-## Installatie en controle
+## Install and verify
 
-Gebruik de [Compose-stappen](../../README.md#compose-app-installeren-of-bijwerken). Pas de variabelen uit `.env.example` per Pi aan.
+Follow the [Compose deployment steps](../../README.md#deploy-or-update-a-compose-app) and review the settings from `.env.example` for this Pi.
 
-Deze module vereist ruime hosttoegang. Gebruik hem op een Pi waarvan de beheerder die toegang heeft goedgekeurd. Controleer het Docker-datapad met `docker info --format '{{.DockerRootDir}}'`. Open de lokale poort via een SSH-tunnel en controleer of de actieve containers zichtbaar zijn.
+This module needs elevated host access. Deploy it with approval from the Pi administrator. Check the Docker data directory with `docker info --format '{{.DockerRootDir}}'`. Open the local web port through an SSH tunnel and confirm that running containers appear.
 
-## Bijwerken
+## Update
 
-Volg de [updateprocedure](../../README.md#compose-app-installeren-of-bijwerken) en herhaal de functionele controle. [Officiële documentatie](https://github.com/google/cadvisor)
+Follow the [Compose update steps](../../README.md#deploy-or-update-a-compose-app) and repeat the verification above. [Official documentation](https://github.com/google/cadvisor)

@@ -1,13 +1,13 @@
 # Immich
 
-Maakt back-ups van foto's en video's en organiseert ze in een fotobibliotheek.
+Backs up photos and videos and organizes them in a library.
 
-## Installatie en controle
+## Install and verify
 
-Controleer de geheugen-, CPU- en opslagvereisten voor deze Pi. Gebruik de Compose-configuratie en `example.env` uit dezelfde officiële Immich-release in een aparte map op de Pi. Kies een unieke databasewachtwoordwaarde en pin `IMMICH_VERSION` op de gekozen release. Zet `DB_DATA_LOCATION` op lokale Linux-opslag en kies `UPLOAD_LOCATION` op opslag die voldoende ruimte heeft. Verifieer vóór de start dat een eventuele externe mediadisk echt gekoppeld is. Configureer ook opstartbeveiliging voordat je de stack automatisch laat starten met externe opslag. [Officiële installatie](https://docs.immich.app/install/docker-compose/) · [Vereisten](https://docs.immich.app/install/requirements/)
+Check the memory, CPU and storage requirements for the Pi. Download the Compose file and `example.env` from the same official Immich release into a dedicated directory. Follow the official guide to create `.env`, set a unique database password and pin `IMMICH_VERSION` to the chosen release. Set `DB_DATA_LOCATION` to local Linux storage and choose an `UPLOAD_LOCATION` with sufficient space. When using an external media drive, check that it is mounted before deployment and configure a mount dependency before enabling automatic startup. [Official installation guide](https://docs.immich.app/install/docker-compose/) · [Requirements](https://docs.immich.app/install/requirements/)
 
-Voer in de map met de officiële bestanden `docker compose config --quiet` uit en start daarna met `docker compose up -d`. Controleer met `docker compose ps`, rond onboarding af via poort 2283 en test een upload en download.
+Run `docker compose config --quiet` from the release directory, then start Immich with `docker compose up -d`. Check `docker compose ps`, complete onboarding on port `2283` and test an upload and download.
 
-## Bijwerken en herstellen
+## Update and restore
 
-Volg de release-instructies. Bewaar een logische PostgreSQL-back-up en een afzonderlijke kopie van de bijbehorende media. Controleer beide voordat je de uitrol bijwerkt. [Officiële updateprocedure](https://docs.immich.app/install/upgrading/)
+Follow the release upgrade instructions. Keep a logical PostgreSQL backup and a separate copy of the corresponding media. Verify both before updating. [Official upgrade guide](https://docs.immich.app/install/upgrading/)

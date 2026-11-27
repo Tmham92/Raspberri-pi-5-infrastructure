@@ -1,7 +1,7 @@
 name: pi-adguard-home
 services:
   adguard-home:
-    image: "${IMAGE:?Kies een image in .env}"
+    image: "${IMAGE:?Set IMAGE in .env}"
     restart: unless-stopped
     ports:
       - "${DNS_BIND:-127.0.0.1}:53:53/tcp"

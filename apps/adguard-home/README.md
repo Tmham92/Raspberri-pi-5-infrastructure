@@ -1,13 +1,13 @@
 # AdGuard Home
 
-Filtert DNS-aanvragen voor apparaten op het lokale netwerk.
+Filters DNS queries for devices on the local network.
 
-## Installatie en controle
+## Install and verify
 
-Gebruik de [Compose-stappen](../../README.md#compose-app-installeren-of-bijwerken). Pas de variabelen uit `.env.example` per Pi aan.
+Follow the [Compose deployment steps](../../README.md#deploy-or-update-a-compose-app) and review the settings from `.env.example` for this Pi.
 
-Kies bij de wizard webpoort 3000 en DNS-poort 53. Controleer eerst of poort 53 vrij is. Stel `DNS_BIND` in op het vaste LAN-adres wanneer je DNS voor andere apparaten wilt aanbieden. Test één client voordat je DHCP of router-DNS wijzigt. Open de beheerinterface via een SSH-tunnel naar lokale poort 3000.
+Use web port `3000` and DNS port `53` in the setup wizard. Check that port `53` is available. To serve other devices, set `DNS_BIND` to the Pi's fixed LAN address. Test with one client before changing DHCP or router DNS. Access the admin interface through an SSH tunnel to port `3000`.
 
-## Bijwerken
+## Update
 
-Volg de [updateprocedure](../../README.md#compose-app-installeren-of-bijwerken) en herhaal de functionele controle. [Officiële documentatie](https://github.com/AdguardTeam/AdGuardHome/wiki/Docker)
+Follow the [Compose update steps](../../README.md#deploy-or-update-a-compose-app) and repeat the verification above. [Official documentation](https://github.com/AdguardTeam/AdGuardHome/wiki/Docker)

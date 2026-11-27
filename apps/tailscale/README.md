@@ -1,11 +1,11 @@
 # Tailscale
 
-Geeft de beheerder privétoegang tot de Pi via een eigen tailnet. Als hostservice blijft Tailscale beschikbaar wanneer Docker niet draait.
+Gives the administrator private access to the Pi through their own tailnet. Running Tailscale as a host service keeps it available when Docker is stopped.
 
-## Installatie en controle
+## Install and verify
 
-Installeer Tailscale op de Pi via de officiële Linux-handleiding. Gebruik daarna `sudo tailscale up` en rond de registratie af met het account van de beheerder. Controleer met `tailscale status` en test SSH vanaf een ander apparaat in hetzelfde tailnet. De gebruikelijke SSH-dienst van Raspberry Pi OS moet daarvoor actief zijn. Leg de gewenste toegang per Pi vast. [Officiële Linux-handleiding](https://tailscale.com/download/linux)
+Install Tailscale on the Pi using the official Linux guide. Run `sudo tailscale up` and complete enrollment with the administrator's account. Check `tailscale status` and test SSH from another device on the same tailnet. The Pi's SSH service must be enabled for this test. Set access rules for the individual Pi. [Official Linux guide](https://tailscale.com/download/linux)
 
-## Bijwerken
+## Update
 
-Werk het pakket via de pakketbeheerder bij en controleer opnieuw de verbinding. Bewaar de node-identiteit lokaal en registreer iedere nieuwe Pi afzonderlijk.
+Update Tailscale through the package manager and test connectivity again. Keep node identity data on the Pi and enroll each new device separately.

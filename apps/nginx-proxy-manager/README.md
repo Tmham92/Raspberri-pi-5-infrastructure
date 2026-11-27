@@ -1,13 +1,13 @@
 # Nginx Proxy Manager
 
-Publiceert of routeert webdiensten via een reverse proxy en beheert TLS-certificaten.
+Routes web traffic to backend services and manages TLS certificates.
 
-## Installatie en controle
+## Install and verify
 
-Gebruik de [Compose-stappen](../../README.md#compose-app-installeren-of-bijwerken). Pas de variabelen uit `.env.example` per Pi aan.
+Follow the [Compose deployment steps](../../README.md#deploy-or-update-a-compose-app) and review the settings from `.env.example` for this Pi.
 
-Open de beheerinterface via een SSH-tunnel naar poort 81 en voltooi de eerste aanmelding. Stel `PROXY_BIND` pas in op het vaste LAN-adres zodra de proxy bereikbaar moet zijn. Kies een backendadres dat vanuit de container bereikbaar is. Controleer met een testhost of de proxy en TLS werken. DNS en eventuele portforwarding worden per locatie beheerd.
+Open the admin interface through an SSH tunnel to port `81` and complete first-time setup. To make the proxy reachable on the LAN, set `PROXY_BIND` to the Pi's fixed LAN address. Use a backend address reachable from the proxy container. Check routing and TLS using a test host. Configure DNS and any port forwarding for the individual site.
 
-## Bijwerken
+## Update
 
-Volg de [updateprocedure](../../README.md#compose-app-installeren-of-bijwerken) en herhaal de functionele controle. [Officiële documentatie](https://nginxproxymanager.com/setup/)
+Follow the [Compose update steps](../../README.md#deploy-or-update-a-compose-app) and repeat the verification above. [Official documentation](https://nginxproxymanager.com/setup/)

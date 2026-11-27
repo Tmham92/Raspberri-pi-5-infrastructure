@@ -1,7 +1,7 @@
 name: pi-cadvisor
 services:
   cadvisor:
-    image: "${IMAGE:?Kies een image in .env}"
+    image: "${IMAGE:?Set IMAGE in .env}"
     restart: unless-stopped
     privileged: true
     ports:
